@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split-level house and shed concept</title>
+<meta name="claude:search" content="Concept drawing set for a split-level property: a single-storey five-bedroom house on an upper terrace and a three-bay shed three metres below, joined by an internal stair, with an optional bedroom that extends into the shed. Includes a site plan, upper and lower floor plans, four elevations, two sections, an area schedule and an interactive 3D massing model with roof-pitch and extension toggles. Black-line architectural drawings on white with a yellow accent, like a small architect's concept package.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ecebe6);--mut:light-dark(#6b6b66,#a3a29c);--con:light-dark(#d8d8d4,#3b3b38);--con2:light-dark(#efefeb,#252523);--acc:#ffe600;--wall:light-dark(#fff,#1f1f1e);--roof:light-dark(#5b5e61,#7a7d80);--glass:light-dark(#9aa6ad,#46535a);--wood:light-dark(#d6b892,#7a6247);--up:light-dark(#e2e2da,#30302d);--lo:light-dark(#f6f6f2,#212120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern>
+<pattern id="lap" width="12" height="4.8" patternUnits="userSpaceOnUse"><rect width="12" height="4.8" class="pbg"/><line x1="0" y1="4.8" x2="12" y2="4.8" class="pl"/></pattern>
+<pattern id="bb" width="9.6" height="12" patternUnits="userSpaceOnUse"><rect width="9.6" height="12" class="pbg"/><line x1=".5" y1="0" x2=".5" y2="12" class="pl"/></pattern>
+<linearGradient id="bankg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="gs1"/><stop offset="1" class="gs2"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="mk"/></marker>
+</defs></svg>
+
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:40px;padding-bottom:28px}
+.kick{margin:0 0 10px;color:var(--mut);font-size:14px}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.lede{margin:14px 0 0;max-width:60ch;font-size:17px}
+.ctl{display:grid;gap:14px;justify-items:start}
+.rng{display:grid;grid-template-columns:auto auto;gap:4px 12px;align-items:center;font-size:15px;width:100%;max-width:360px}
+.rng b{font-weight:600;justify-self:end}
+.rng input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--ink)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 16px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#111;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:820px){.hd{grid-template-columns:1fr;padding-top:24px}}
+</style>
+<header class="wrap hd">
+ <div>
+  <p class="kick">Concept drawings · indicative only, not for construction</p>
+  <h1>Split-level house and shed</h1>
+  <p class="lede">A single-storey, five-bedroom home on the upper terrace and a three-bay shed 3 m below. One retaining wall is shared between them, an internal stair links them, and Bed 5 can move out onto a mezzanine in the shed.</p>
+ </div>
+ <div class="ctl">
+  <label class="rng" for="pitch">Roof pitch <b id="pv">15°</b><input id="pitch" type="range" min="15" max="20" step="0.5" value="15"></label>
+  <div class="seg" role="group" aria-label="Where Bed 5 goes"><button id="eOn" aria-pressed="true">Bed 5 in the shed</button><button id="eOff" aria-pressed="false">Bed 5 in the house</button></div>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--con2);border-block:1px solid var(--con)}
+.m3{position:relative;height:min(72vh,660px);min-height:380px;max-width:1440px;margin:0 auto;overflow:hidden}
+.m3 canvas{display:block;width:100%;height:100%;touch-action:none}
+.lbls{position:absolute;inset:0;pointer-events:none}
+.l3{position:absolute;left:0;top:0;will-change:transform}
+.l3 span{position:absolute;bottom:6px;left:0;transform:translateX(-50%);white-space:nowrap;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:13px;font-weight:500;padding:3px 9px;border-radius:999px}
+.l3 i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.l3.a span{background:var(--acc);color:#111;border-color:#111}
+.tb{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:1416px;margin:0 auto}
+.tb button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);font-size:14px}
+.tb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tb .sp{flex:1}
+.hint{position:absolute;right:16px;top:12px;margin:0;font-size:13px;color:var(--mut)}
+.nolib::after{content:"The 3D view needs its library from cdn.jsdelivr.net, which did not load. The drawings below still work.";position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mut)}
+.kf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--con);border-bottom:1px solid var(--con)}
+.kf div{background:var(--bg);padding:18px clamp(14px,2vw,24px)}
+.kf b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:500;line-height:1.1}
+.kf span{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div:last-child{grid-column:1/-1}.hint{display:none}}
+@media(max-width:600px){.l3 span{font-size:11.5px;padding:2px 7px}.m3{height:58vh;min-height:340px}.tb{position:static;padding:10px 12px 12px}.tb .sp{display:none}.tb button{padding:0 12px;font-size:14px}}
+</style>
+<section class="hero" aria-label="3D model">
+ <div id="m3" class="m3"><canvas aria-label="Interactive 3D model of the house and shed"></canvas><div class="lbls"></div>
+  <p class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan</p>
+ </div>
+ <div class="tb" role="toolbar" aria-label="3D view">
+   <button data-v="aerial" aria-pressed="true">Aerial</button><button data-v="front" aria-pressed="false">Front</button><button data-v="entry" aria-pressed="false">Entry side</button><button data-v="rear" aria-pressed="false">Rear</button>
+   <span class="sp"></span>
+   <button id="bRoof" aria-pressed="false">Lift roof to see inside</button><button id="bLab" aria-pressed="true">Labels</button>
+ </div>
+</section>
+<div class="kf wrap" id="kf"></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--con)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:13px 12px;min-height:44px}
+.nav a:hover{background:var(--con2)}
+.sh{padding:56px 0 8px}
+.sh>.wrap>h2{font-size:clamp(26px,3vw,36px);max-width:26ch}
+.sh>.wrap>p{max-width:70ch;margin:12px 0 22px}
+figure{margin:0 0 28px}
+.dwg{border:1px solid var(--con);background:var(--bg)}
+.dwg svg{display:block;width:100%;height:auto;min-width:760px}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:80ch}
+figcaption b{color:var(--ink);font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+.g2 .dwg svg{min-width:520px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:-6px 0 14px}
+.key span{display:inline-flex;gap:8px;align-items:center}
+.key i{width:22px;height:12px;border:1px solid var(--ink);display:inline-block}
+</style>
+<nav class="nav" aria-label="Sheets"><div class="wrap"><a href="#site-plan">Site plan</a><a href="#upper-level">Upper level</a><a href="#lower-level">Lower level</a><a href="#elevations">Elevations</a><a href="#sections">Sections</a><a href="#areas">Areas and assumptions</a></div></nav>
+
+<style>
+svg.dw{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.dw text{fill:var(--ink);font-size:12px}
+.dw .rn{font-weight:600;font-size:12.5px}
+.dw .ra{fill:var(--mut);font-size:11px}
+.dw .rs{font-weight:600;font-size:10.5px}
+.dw .sm{fill:var(--mut);font-size:11px}
+.dw .lb{font-size:12px;font-weight:500}
+.dw .bt{font-size:15px;font-weight:600}
+.dw .cn{fill:var(--mut);font-size:10px}
+.dw .hal{paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
+.dw .ok{fill:#111}
+.hl{stroke:var(--mut);stroke-width:.6;opacity:.7}.pbg{fill:var(--wall)}.pl{stroke:var(--mut);stroke-width:.55;opacity:.55}
+.gs1{stop-color:var(--up)}.gs2{stop-color:var(--lo)}.mk{fill:var(--ink)}
+.pw{fill:var(--ink)}.pi{fill:var(--ink)}.pwa{fill:var(--ink)}.pwc{fill:var(--con);stroke:var(--ink);stroke-width:1}
+.ow{fill:var(--bg);stroke:var(--ink);stroke-width:.8}.og{stroke:var(--ink);stroke-width:.8}.ogd{stroke:var(--ink);stroke-width:1;stroke-dasharray:5 3}
+.dl{stroke:var(--ink);stroke-width:1.2}.da{fill:none;stroke:var(--ink);stroke-width:.6}
+.fx{fill:none;stroke:var(--mut);stroke-width:.85}.fxl{stroke:var(--mut);stroke-width:.6}.fxd{fill:none;stroke:var(--mut);stroke-width:.85;stroke-dasharray:5 3}
+.dsh{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:7 4}.mz{fill:none;stroke:var(--ink);stroke-width:.7}
+.acc{fill:var(--acc);stroke:#111;stroke-width:.8}.accf{fill:var(--acc);fill-opacity:.6}.accd{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.trd{stroke:#111;stroke-width:.6}
+.pz{fill:var(--con2);stroke:var(--ink);stroke-width:.8}.pz2{fill:var(--con2)}.brd{stroke:var(--mut);stroke-width:.4}
+.rl2{stroke:var(--ink);stroke-width:2.2}.trk{fill:none;stroke:var(--mut);stroke-width:.8;stroke-dasharray:3 3}
+.earth{fill:var(--con2)}
+.dim line{stroke:var(--ink);stroke-width:.7}.dim text{font-size:11px}
+.sec line{stroke:var(--ink);stroke-width:1}.sec .sl{stroke-width:.7;stroke-dasharray:10 3 2 3}.sec circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}.sec polygon{fill:var(--ink)}.sec text{font-weight:600;font-size:11px}
+.lvl{stroke:var(--mut);stroke-width:.7;stroke-dasharray:6 4}
+.ew{shape-rendering:crispEdges}.eo{fill:none;stroke:var(--ink);stroke-width:1}.eg{stroke:var(--ink);stroke-width:1}
+.e-conc{fill:var(--con);stroke:var(--ink);stroke-width:.8}.e-glass{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.mu{stroke:var(--ink);stroke-width:1.1}
+.e-garage{fill:var(--con);stroke:var(--ink);stroke-width:1}.gln{stroke:var(--mut);stroke-width:.7}.e-door{fill:var(--roof);stroke:var(--ink);stroke-width:1}.kn{fill:var(--bg)}
+.e-roof{fill:var(--roof);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}.e-deck,.e-cedar{fill:var(--wood);stroke:var(--ink);stroke-width:.8}.e-acc{fill:var(--acc);stroke:#111;stroke-width:.7}
+.rl{stroke:var(--ink);stroke-width:.9}.rlb{stroke:var(--ink);stroke-width:.5}
+.gnd{fill:var(--bg)}.gl2{fill:none;stroke:var(--ink);stroke-width:2}
+.cut{fill:var(--ink)}.cutc{fill:var(--con);stroke:var(--ink);stroke-width:1}.bey{fill:none;stroke:var(--ink);stroke-width:.6}.bc{fill:var(--con2);stroke:var(--ink);stroke-width:.6}
+.fig{fill:var(--mut)}
+.tu{fill:var(--up)}.tl{fill:var(--lo)}.road{fill:var(--con)}.rdc{stroke:var(--bg);stroke-width:1.4;stroke-dasharray:10 8}.pave{fill:var(--con);stroke:var(--mut);stroke-width:.6}
+.cnt{stroke:var(--mut);stroke-width:.8;stroke-dasharray:2 3}.tree{fill:var(--mut);fill-opacity:.12;stroke:var(--mut);stroke-width:.8}
+.rf{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}.rdg{stroke:var(--ink);stroke-width:.8;stroke-dasharray:12 3 2 3}
+.bnd{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:14 4 3 4}
+.ar{fill:none;stroke:var(--ink);stroke-width:1.6}.ard{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.na circle{fill:none;stroke:var(--ink)}.na path{fill:var(--ink)}.sb rect{stroke:var(--ink);stroke-width:.8}
+</style>
+
+<section class="sh" id="site-plan"><div class="wrap">
+ <h2>Site plan: two terraces, two drives, one stair between them</h2>
+ <p>The house sits on the upper terrace at +2.85 m ground. The shed and its apron sit about 3 m lower. The shed's west wall doubles as the retaining wall under the house. Each level has its own drive. On foot, people can use the external stair from the apron to the deck, or the internal stair from the shed to the hall.</p>
+ <div class="key"><span><i style="background:var(--up)"></i>Upper terrace +2.85</span><span><i style="background:var(--lo)"></i>Lower ground ±0.00</span><span><i style="background:var(--acc)"></i>Stairs and bedroom extension</span><span><i style="background:var(--con)"></i>Driveways and apron</span></div>
+ <figure><div class="dwg scroll" id="site"></div><figcaption><b>Indicative site.</b> The sketches don't fix the boundary, road position, north point or exact fall. They are assumed here and need a survey. One shared crossover with a graded link between the two drives would also work.</figcaption></figure>
+</div></section>
+
+<section class="sh" id="upper-level"><div class="wrap">
+ <h2>Upper level: the house at +3.000, opening straight onto the shed landing</h2>
+ <p>A hall runs from the west entry, past the bedrooms and the open-plan living space, to a door in the shared wall. That door opens onto a landing inside the shed, where the stair drops 3.0 m to the shed floor. With the extension on, Bed 5 sits on a mezzanine beside the landing and its old room becomes a study.</p>
+ <figure><div class="dwg scroll" id="planU"></div><figcaption><b>Plan cut at about 1.2 m above the house floor.</b> In yellow: the bedroom extension, the internal stair and the deck stair. Dashed shapes in the shed are vehicles on the floor 3 m below.</figcaption></figure>
+</div></section>
+
+<section class="sh" id="lower-level"><div class="wrap">
+ <h2>Lower level: three 5 m bays at ±0.000, stair up beside bay 1</h2>
+ <p>The shed floor is the lower slab. Bays 1 and 2 have 5.0 × 3.0 m doors and bay 3 has a 5.0 × 5.0 m door for an RV, boat or caravan. The stair runs along the shared wall in bay 1. The mezzanine above leaves a 2.75 m-high workshop at the back of that bay.</p>
+ <figure><div class="dwg scroll" id="planL"></div><figcaption><b>Plan cut at about 1.3 m above the shed floor.</b> The hatched block on the left is the upper terrace with the house above it; the junction wall retains it. Dotted rectangles show how far each overhead door runs back when open.</figcaption></figure>
+</div></section>
+
+<section class="sh" id="elevations"><div class="wrap">
+ <h2>Elevations: one continuous eave line over both buildings</h2>
+ <p>The shed walls rise 6.0 m from its slab, which matches the house's 3.0 m walls sitting 3.0 m higher. Because both back walls align, the back roof planes join into one. The deeper shed ends up with the higher ridge. The pitch slider at the top redraws every view.</p>
+ <figure><div class="dwg scroll" id="elS"></div><figcaption><b>South (front).</b> Garage doors, the elevated deck and the stair down to the apron. Ground is shown along the front of each building.</figcaption></figure>
+ <div class="g2">
+  <figure><div class="dwg scroll" id="elW"></div><figcaption><b>West (entry side).</b> The house gable and entry porch, with the taller shed gable behind it, as in your third sketch.</figcaption></figure>
+  <figure><div class="dwg scroll" id="elE"></div><figcaption><b>East.</b> The shed gable, a side door and windows. The house is hidden behind it.</figcaption></figure>
+ </div>
+ <figure><div class="dwg scroll" id="elN"></div><figcaption><b>North (rear).</b> One back roof plane across both buildings, and the 3 m ground step at the retaining wall.</figcaption></figure>
+</div></section>
+
+<section class="sh" id="sections"><div class="wrap">
+ <h2>Sections: the 3 m step, the stair and the mezzanine</h2>
+ <p>Section A cuts east–west through the bedrooms and shows the level change at the junction wall. Section B cuts north–south through the internal stair. It shows the hall door at +3.000, the landing, 17 risers down to the shed floor, and the extension bedroom over the workshop.</p>
+ <figure><div class="dwg scroll" id="secA"></div><figcaption><b>Section A–A, looking north.</b> Black is cut and grey is concrete. Thin lines are things beyond the cut.</figcaption></figure>
+ <figure><div class="dwg scroll" id="secB" style="max-width:820px"></div><figcaption><b>Section B–B, looking west at the shared wall.</b> North is on the right. The concrete band is the retaining wall, with the house floor behind it at +3.000.</figcaption></figure>
+</div></section>
+
+<style>
+.ar2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--con);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+tr.hd2 td{font-weight:600;background:var(--con2)}
+.notes{margin:0;padding-left:20px}.notes li{margin:0 0 10px}
+.foot{padding:40px 0 64px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.ar2{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="sh" id="areas"><div class="wrap">
+ <h2>Areas and assumptions</h2>
+ <p>Room areas are approximate internal areas. Building areas are measured to the outside of the walls.</p>
+ <div class="ar2">
+  <table class="stack" id="sched"><thead><tr><th>Space</th><th>Size (m)</th><th class="n">Area m²</th></tr></thead><tbody></tbody></table>
+  <div>
+   <h3 style="font-size:22px;margin-bottom:14px">What these drawings assume</h3>
+   <ol class="notes">
+    <li>The fall is about 3.0 m, from west (house) to east (shed). The house floor is at +3.000 and the shed slab at ±0.000. Boundary, road and north are placeholders until there's a survey.</li>
+    <li>The house is 20.0 × 13.0 m with 3.0 m walls. The shed is 16.2 × 18.0 m with 6.0 m walls, so both eaves sit at +6.000. The roof pitch can be set anywhere from 15° to 20°.</li>
+    <li>The internal stair is 1.1 m wide with 17 risers of about 176 mm and 16 treads of 280 mm, a run of about 4.5 m. The deck stair uses the same geometry.</li>
+    <li>The bedroom extension is a 5.15 × 6.9 m mezzanine over the back of bay 1, with the bedroom, the landing and a loft rail. Underneath is 2.75 m of clear height. It could be Bed 5 moved out of the house (as shown), or a sixth or guest bedroom.</li>
+    <li>A bedroom over or next to a garage or shop usually needs a rated fire separation, a self-closing door from the house, an egress window and insulation to habitable standard. Check these against your local code early, because they affect cost.</li>
+    <li>The junction wall retains about 3 m of fill under the house and will need engineering. The same goes for the shorter retaining wall north of the buildings.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+<footer class="foot wrap">Drawn from three hand sketches and the Moullie reference: white lap and board-and-batten siding, charcoal roof, black window frames, cedar posts. All dimensions are in metres and indicative.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), D2R=Math.PI/180;
+const P={pitch:15,ext:true};
+const OV=.6,RK=.4,UP=3,PL=6,GU=2.85,GL=-.05,RS=3/17,GO=.28;
+const T=()=>Math.tan(P.pitch*D2R), DD=()=>.22/Math.cos(P.pitch*D2R);
+const hg=(x,y)=>x>=20?GL:(y<13||x<0)?GU:GU-(GU-GL)*x/20;
+const f=n=>Math.round(n*100)/100, f1=n=>n.toFixed(1), f2=n=>n.toFixed(2);
+const win=(a,b,s,h=2.4)=>({a,b,k:'win',s,h}), sl=(a,b)=>({a,b,k:'slide',s:0,h:2.4}), gar=(a,b,h)=>({a,b,k:'gar',s:0,h}), dr=(a,b,hinge,side,s=0,h=s+2.1)=>({a,b,k:'door',hinge,side,s,h});
+const TREES=[[-15,-9,1.9],[-7,-9.5,2.2],[1,-9,1.8],[9,-9.5,2],[28,-9.5,2],[36,-9,1.8],[42.5,-3,2],[43,7,2.2],[43,16,1.8],[41,36,2.2],[33.5,38.5,1.8],[-16.3,-1,1.7]];
+
+function EXT(){return[
+ {r:[0,0,20,.3],ax:'x',lvl:UP,z0:2.95,out:-1,op:[win(1.15,2.95,.9),win(4.8,6.6,.9),win(8.4,9.6,1.6),win(11.4,13.2,.9),win(15.2,17,.9),win(18.5,19.5,1.3)]},
+ {r:[0,0,.3,13],ax:'y',lvl:UP,z0:2.95,out:-1,op:[win(1.2,3,.9),dr(4.5,5.5,'a',1,0,2.4),win(6.6,7.8,1.5),win(9.6,12,.9)]},
+ {r:[0,12.7,20,13],ax:'x',lvl:UP,z0:2.95,out:1,op:[win(1.2,4.2,.6),sl(6.8,10.4),sl(11.8,14.6),win(16,18.8,1.05)]},
+ {r:[20,0,20.3,18],ax:'y',lvl:0,z0:GL,out:-1,shed:1,jn:1,op:[Object.assign(dr(4.5,5.4,'a',1,UP,UP+2.1),{int:1})]},
+ {r:[20,0,36.2,.3],ax:'x',lvl:0,z0:GL,out:-1,shed:1,op:[win(21.6,24.2,3.9,5.4),win(32.2,34.6,3.9,4.9)]},
+ {r:[35.9,0,36.2,18],ax:'y',lvl:0,z0:GL,out:1,shed:1,op:[dr(2,3,'b',-1,0,2.1),win(6,8,1.2,2.4),win(11,13,1.2,2.4)]},
+ {r:[20,17.7,36.2,18],ax:'x',lvl:0,z0:GL,out:1,shed:1,op:[gar(20.3,25.3,3),gar(25.6,30.6,3),gar(30.9,35.9,5),win(21.3,24.3,3.6,4.5),win(26.6,29.6,3.6,4.5)]}
+]}
+function INT(){const w=[
+ {r:[.3,4.24,20,4.36],ax:'x',op:[dr(2.75,3.57,'b',-1),dr(4.1,4.92,'a',-1),dr(8.6,9.42,'a',-1),dr(13.2,14.02,'b',-1),dr(14.5,15.32,'a',-1),dr(18.4,19.22,'a',-1)]},
+ {r:[.3,5.64,6.06,5.76],ax:'x',op:[dr(5.08,5.9,'b',1)]},
+ {r:[18.2,5.64,20,5.76],ax:'x',op:[]},
+ ...[3.8,7.6,10.4,14.2,18].map(x=>({r:[x-.06,.3,x+.06,4.24],ax:'y',op:[]})),
+ {r:[5.94,5.76,6.06,12.7],ax:'y',op:[]},
+ {r:[3.14,5.76,3.26,8.64],ax:'y',op:[]},
+ {r:[4.94,5.76,5.06,8.64],ax:'y',op:[dr(6.2,6.92,'a',-1)]},
+ {r:[.3,8.64,5.06,8.76],ax:'x',op:[dr(1.2,2.02,'a',-1)]},
+ {r:[18.14,5.76,18.26,7.96],ax:'y',op:[dr(6.95,7.67,'b',1)]},
+ {r:[18.2,7.84,20,7.96],ax:'x',op:[]}];
+ w.forEach(o=>{o.lvl=UP;o.z0=UP;o.z1=PL});
+ if(P.ext)w.push({r:[20.3,4.24,25.45,4.36],ax:'x',op:[dr(21,21.82,'a',-1)],lvl:UP,z0:UP,z1:5.75,acc:1},{r:[25.39,.3,25.51,4.24],ax:'y',op:[],lvl:UP,z0:UP,z1:5.75,acc:1});
+ return w}
+function ROOMS(){return[
+ ['Bed 2',.3,.3,3.74,4.24,2.05,2.95],['Bed 3',3.86,.3,7.54,4.24,5.7,2.95],['Bath',7.66,.3,10.34,4.24,8.9,2.5],['Bed 4',10.46,.3,14.14,4.24,12.3,2.95],
+ [P.ext?'Study':'Bed 5',14.26,.3,17.94,4.24,16.1,2.95],['Laundry',18.06,.3,20,4.24,18.72,3.05,1],
+ ['Ensuite',.3,5.76,3.14,8.64,1.6,7.35],['WIR',3.26,5.76,4.94,8.64,4.35,7.15,1],['Master bed',.3,8.76,5.94,12.7,2.1,10.6],['Pantry',18.26,5.76,20,7.84,18.9,7.05,1]]}
+
+let PR=[];
+function PRIMS(){
+ const L=[],t=T(),D=DD();
+ const box=(x0,y0,z0,x1,y1,z1,m,o)=>L.push(Object.assign({t:'box',x0,y0,z0,x1,y1,z1,m,el:0},o));
+ const prism=(pts,a0,a1,m,o)=>L.push(Object.assign({t:'prism',pts,a0,a1,m,el:0},o));
+ const rail=(a,b,o)=>L.push(Object.assign({t:'rail',a,b,h:1,el:0},o));
+ const walls=(w,ext)=>{
+  const [x0,y0,x1,y1]=w.r,ax=w.ax,lo=ax==='x'?x0:y0,hi=ax==='x'?x1:y1,z1=w.z1??PL,m=ext?'wall':(w.acc?'acc':'iwall'),o={el:ext?1:0,sk:w.shed?'bb':'lap'};
+  const put=(a,b,za,zb)=>{if(zb-za<.005||b-a<.005)return;ax==='x'?box(a,y0,za,b,y1,zb,m,o):box(x0,a,za,x1,b,zb,m,o)};
+  const ops=w.op,cs=[...new Set([lo,hi,...ops.flatMap(q=>[q.a,q.b])])].filter(v=>v>=lo&&v<=hi).sort((p,q)=>p-q);
+  for(let i=0;i<cs.length-1;i++){const a=cs[i],b=cs[i+1],mid=(a+b)/2;
+   const cov=ops.filter(q=>q.a<mid&&q.b>mid).map(q=>[w.lvl+q.s,w.lvl+q.h]).sort((p,q)=>p[0]-q[0]);
+   let z=w.z0;for(const [s,h] of cov){put(a,b,z,s);z=Math.max(z,h)}put(a,b,z,z1)}
+  if(!ext)return;
+  box(x0,y0,w.z0,x1,y1,z1,'outline',{el:1});
+  for(const q of ops){if(q.int)continue;const zs=w.lvl+q.s,zh=w.lvl+q.h,pm={win:'glass',slide:'glass',gar:'garage',door:'door'}[q.k],th=.05,ins=.1;
+   if(ax==='x'){const yy=w.out<0?y0+ins:y1-ins-th;box(q.a,yy,zs,q.b,yy+th,zh,pm,{el:1,deco:q.k})}
+   else{const xx=w.out<0?x0+ins:x1-ins-th;box(xx,q.a,zs,xx+th,q.b,zh,pm,{el:1,deco:q.k})}}
+ };
+ EXT().forEach(w=>walls(w,1));INT().forEach(w=>walls(w,0));
+ [[0,0,20,.3],[0,0,.3,13],[0,12.7,20,13]].forEach(r=>box(r[0],r[1],-.3,r[2],r[3],2.95,'conc',{el:1}));
+ box(.3,.3,2.8,20,12.7,3,'floor');box(20.3,.3,-.15,35.9,17.7,0,'sfloor');
+ const gab=(span,a0,a1)=>prism([[0,PL],[span/2,PL+span/2*t],[span,PL]],a0,a1,'wall',{el:1,caps:1,sk:'bb',top:1});
+ gab(13,0,.3);gab(18,20,20.3);gab(18,35.9,36.2);
+ box(-.04,6.2,PL+.4,.02,6.8,PL+1.05,'glass',{el:1,deco:'win',top:1});
+ const slab=(yE,yR,a0,a1)=>{const s=Math.sign(yR-yE),ye=yE-s*OV,zE=PL-OV*t,zR=PL+Math.abs(yR-yE)*t;prism([[ye,zE],[yR,zR],[yR,zR+D],[ye,zE+D]],a0,a1,'roof',{el:1,top:1})};
+ slab(0,6.5,-RK,20);slab(13,6.5,-RK,20);slab(0,9,20,36.2+RK);slab(18,9,20,36.2+RK);
+ const pz=5.45;
+ box(-2.4,3.35,2.85,0,6.55,2.98,'deck',{el:1});
+ box(-2.3,3.45,2.98,-2.1,3.65,pz-.25,'cedar',{el:1});box(-2.3,6.25,2.98,-2.1,6.45,pz-.25,'cedar',{el:1});
+ box(-2.35,3.35,pz-.25,-2.05,6.55,pz,'cedar',{el:1});
+ prism([[3.35,pz],[4.95,pz+1.6*t],[6.55,pz]],-2.45,-2.3,'wall',{el:1,caps:1,sk:'bb',top:1});
+ prism([[3.15,pz-.2*t],[4.95,pz+1.6*t],[4.95,pz+1.6*t+D],[3.15,pz-.2*t+D]],-2.65,0,'roof',{el:1,top:1});
+ prism([[6.75,pz-.2*t],[4.95,pz+1.6*t],[4.95,pz+1.6*t+D],[6.75,pz-.2*t+D]],-2.65,0,'roof',{el:1,top:1});
+ box(7,13,2.78,20,16,2.95,'deck',{el:1});box(7,15.72,2.55,20,15.92,2.78,'cedar',{el:1});
+ [7.05,10.3,13.55,16.8,19.7].forEach(x=>box(x,15.75,hg(x+.07,15.8)-.1,x+.15,15.9,2.55,'cedar',{el:1,views:x>19?0:['S','N']}));
+ rail([7,16,2.95],[18.85,16,2.95],{el:1});rail([7,13,2.95],[7,16,2.95],{el:1});
+ for(let i=0;i<16;i++){const zt=2.95-(i+1)*RS,y=16+i*GO;box(18.9,y,zt-.05,19.9,y+GO,zt,'acc',{el:1})}
+ const sp=[[16,2.98],[20.48,.12],[20.48,-.05],[16,2.62]];
+ prism(sp,18.85,18.9,'cedar',{el:1});prism(sp,19.9,19.95,'cedar',{el:1});
+ rail([18.87,16,2.95],[18.87,20.48,.13],{el:1,h:.9});
+ box(19.7,-12,-.6,20,0,3,'conc');
+ for(let i=0;i<16;i++){const zt=3-(i+1)*RS,y=7.2+i*GO;box(20.35,y,zt-.05,21.35,y+GO,zt,'acc')}
+ prism([[7.2,3.02],[11.68,.14],[11.68,0],[7.2,2.68]],21.35,21.4,'acc');
+ rail([21.4,7.2,3],[21.4,11.68,.18],{h:.9});
+ if(P.ext){box(20.3,.3,2.75,25.45,7.2,3,'floor');box(20.3,.3,3,25.39,4.24,3.015,'acc');
+  box(25.25,6.95,0,25.45,7.15,2.75,'conc');box(25.25,3.5,0,25.45,3.7,2.75,'conc');
+  rail([21.4,7.2,3],[25.45,7.2,3]);rail([25.45,4.36,3],[25.45,7.2,3]);
+  box(21.4,.36,25.2,1,0,.9,'deck');box(20.3,1.24,22.33,2.77,3,3.5,'bed')}
+ else{box(20.3,4.3,2.75,22.6,7.2,3,'floor');box(22.4,6.95,0,22.6,7.15,2.75,'conc');
+  rail([21.4,7.2,3],[22.6,7.2,3]);rail([22.6,4.3,3],[22.6,7.2,3]);rail([20.3,4.3,3],[22.6,4.3,3]);box(15.91,.7,3,17.94,2.23,3.5,'bed')}
+ const car=(x0,y0,x1,y1)=>{box(x0,y0,.18,x1,y1,.95,'car');box(x0+.12,y0+(y1-y0)*.3,.95,x1-.12,y0+(y1-y0)*.72,1.45,'car')};
+ car(22.2,12.4,24.1,17.2);car(27.15,11.6,29.05,16.4);box(32.05,6.6,.35,34.55,16.8,3.4,'rv');
+ [[.3,.7,2.33,2.23],[5.51,.7,7.54,2.23],[10.46,.7,12.49,2.23],[3.91,9.8,5.94,11.63]].forEach(b=>box(b[0],b[1],3,b[2],b[3],3.5,'bed'));
+ box(15.9,9.6,18.6,10.7,3,3.9,'iwall');box(12.2,9.1,14.6,10.1,3.7,3.76,'deck');box(9.4,8.4,10.3,11,3,3.8,'bed');
+ box(19.35,8.9,20,12.05,3,3.9,'iwall');box(15.2,12.05,20,12.7,3,3.9,'iwall');box(19.3,7.96,20,8.86,3,5.1,'iwall');
+ return L}
+
+/* ---------- elevations ---------- */
+const VW={S:{k:'S',D:[0,-1],R:[1,0],g:[[-60,GU],[0,GU],[20,GL],[80,GL]]},W:{k:'W',D:[1,0],R:[0,1],g:[[-60,GU],[13.2,GU],[15,GL],[80,GL]]},N:{k:'N',D:[0,1],R:[-1,0],g:[[-80,GL],[-20,GL],[-20,GU],[60,GU]]},E:{k:'E',D:[-1,0],R:[0,-1],g:[[-80,GL],[60,GL]]}};
+function faces(V){
+ const out=[],tw=[-V.D[0],-V.D[1]],pj=(x,y,z)=>({u:x*V.R[0]+y*V.R[1],d:x*V.D[0]+y*V.D[1],z});
+ for(const q of PR){if(!q.el)continue;if(q.views&&!q.views.includes(V.k))continue;
+  if(q.t==='box'){const c=[pj(q.x0,q.y0,0),pj(q.x1,q.y0,0),pj(q.x0,q.y1,0),pj(q.x1,q.y1,0)],us=c.map(p=>p.u),ds=c.map(p=>p.d);
+   out.push({k:'r',u0:Math.min(...us),u1:Math.max(...us),z0:q.z0,z1:q.z1,d:Math.min(...ds)-(q.m==='outline'?.002:0),q})}
+  else if(q.t==='prism'){const n=q.pts.length,cy=q.pts.reduce((s,p)=>s+p[0],0)/n,cz=q.pts.reduce((s,p)=>s+p[1],0)/n;
+   const add=p3=>{const pp=p3.map(p=>pj(...p));out.push({k:'p',pts:pp,d:pp.reduce((s,p)=>s+p.d,0)/pp.length,q})};
+   if(tw[0]<-.5)add(q.pts.map(([y,z])=>[q.a0,y,z]));
+   if(tw[0]>.5)add(q.pts.map(([y,z])=>[q.a1,y,z]));
+   if(!q.caps)for(let i=0;i<n;i++){const [y1,z1]=q.pts[i],[y2,z2]=q.pts[(i+1)%n];let ny=z2-z1,nz=-(y2-y1);if(ny*((y1+y2)/2-cy)+nz*((z1+z2)/2-cz)<0){ny=-ny;nz=-nz}const l=Math.hypot(ny,nz)||1;ny/=l;nz/=l;
+    if(nz<-.2)continue;if(ny*tw[1]>.05)add([[q.a0,y1,z1],[q.a1,y1,z1],[q.a1,y2,z2],[q.a0,y2,z2]])}}
+  else{const a=pj(...q.a),b=pj(...q.b);out.push({k:'l',a,b,h:q.h,d:Math.min(a.d,b.d)-.01,q})}}
+ return out.sort((p,q)=>q.d-p.d)}
+function elevSVG(V){
+ const F=faces(V),k=24,t=T(),D=DD();let umin=1e9,umax=-1e9,zmax=0;
+ const ext=(u,z)=>{umin=Math.min(umin,u);umax=Math.max(umax,u);zmax=Math.max(zmax,z)};
+ for(const o of F){if(o.k==='r'){ext(o.u0,o.z1);ext(o.u1,o.z1)}else if(o.k==='p')o.pts.forEach(p=>ext(p.u,p.z));else{ext(o.a.u,o.a.z);ext(o.b.u,o.b.z)}}
+ umin-=1.4;umax+=1.4;const zmin=-1.3,zt=zmax+1.5,ml=10,mr=150,mt=8,mb=10;
+ const X=u=>f(ml+(u-umin)*k),Y=z=>f(mt+(zt-z)*k),vw=f(ml+(umax-umin)*k+mr),vh=f(mt+(zt-zmin)*k+mb);
+ const hr=PL+6.5*t+D,sr=PL+9*t+D;
+ const lv=[[0,'Lower FFL ±0.000'],[UP,'Upper FFL +3.000'],[PL,'Eaves / wall plate +6.000'],[sr,'Shed ridge +'+f2(sr)]];
+ if(V.k!=='E')lv.push([hr,'House ridge +'+f2(hr)]);
+ let s='';
+ for(const [z,tx] of lv)s+=`<line x1="${X(umin)}" x2="${f(X(umax)+6)}" y1="${Y(z)}" y2="${Y(z)}" class="lvl"/><text x="${f(X(umax)+10)}" y="${f(Y(z)+(z===hr?9:z===sr&&V.k!=='E'?-2:4))}" class="sm">${tx}</text>`;
+ for(const o of F){const q=o.q;
+  if(o.k==='r'){const x=X(o.u0),y=Y(o.z1),w=f((o.u1-o.u0)*k),h=f((o.z1-o.z0)*k);if(w<1||h<1)continue;
+   if(q.m==='outline')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="eo"/>`;
+   else if(q.m==='wall')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${q.sk})" class="ew"/>`;
+   else if(q.deco)s+=deco(q.deco,x,y,w,h,k);
+   else s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="e-${q.m}"/>`}
+  else if(o.k==='p'){const pts=o.pts.map(p=>X(p.u)+','+Y(p.z)).join(' ');s+=q.m==='wall'?`<polygon points="${pts}" fill="url(#${q.sk})" class="eg"/>`:`<polygon points="${pts}" class="e-${q.m}"/>`}
+  else{const a=o.a,b=o.b,du=b.u-a.u;
+   if(Math.abs(du)<.05)s+=`<line x1="${X(a.u)}" x2="${X(a.u)}" y1="${Y(Math.min(a.z,b.z))}" y2="${Y(Math.max(a.z,b.z)+o.h)}" class="rl"/>`;
+   else{s+=`<line x1="${X(a.u)}" y1="${Y(a.z+o.h)}" x2="${X(b.u)}" y2="${Y(b.z+o.h)}" class="rl"/><line x1="${X(a.u)}" y1="${Y(a.z+.1)}" x2="${X(b.u)}" y2="${Y(b.z+.1)}" class="rlb"/>`;
+    const n=Math.max(2,Math.round(Math.abs(du)/.3));for(let i=0;i<=n;i++){const tt=i/n,u=a.u+du*tt,z=a.z+(b.z-a.z)*tt;s+=`<line x1="${X(u)}" x2="${X(u)}" y1="${Y(z+.1)}" y2="${Y(z+o.h)}" class="rlb"/>`}}}}
+ const gp=V.g.map(([u,z])=>[Math.max(umin,Math.min(umax,u)),z]),poly=[...gp,[umax,zmin],[umin,zmin]].map(([u,z])=>X(u)+','+Y(z)).join(' ');
+ s+=`<polygon points="${poly}" class="gnd"/><polygon points="${poly}" fill="url(#hatch)"/><polyline points="${gp.map(([u,z])=>X(u)+','+Y(z)).join(' ')}" class="gl2"/>`;
+ const lb=(u,z,tx,cl='lb hal',anc='middle')=>`<text x="${X(u)}" y="${Y(z)}" class="${cl}" text-anchor="${anc}">${tx}</text>`;
+ if(V.k==='S')s+=lb(10,hr+.45,'House · upper level','lb hal')+lb(28.1,sr+.45,'Shed · lower level')+lb(22.8,1.35,'5.0 × 3.0')+lb(28.1,1.35,'5.0 × 3.0')+lb(33.4,2.35,'5.0 × 5.0 RV door')+lb(13.5,4.35,'Deck +3.0')+lb(17.6,.75,'Stair to apron','lb hal','end')+lb(-1.3,6.35,'Porch','sm hal');
+ if(V.k==='W')s+=lb(4.95,GU-.6,'Entry porch','lb hal')+lb(16.1,5,'Shed beyond','lb hal')+lb(17.2,1.3,'Deck stair','sm hal');
+ if(V.k==='N')s+=lb(-10,hr+.45,'House','lb hal')+lb(-28.1,sr+.45,'Shed')+lb(-22.9,5.6,'Bed 5 window','sm hal')+lb(-19.6,1.5,'Retaining wall line','sm hal','start');
+ if(V.k==='E')s+=lb(-2.5,2.45,'Side door','sm hal')+lb(-9,sr+.45,'Shed · east gable');
+ return `<svg class="dw" viewBox="0 0 ${vw} ${vh}" width="${vw}" role="img" aria-label="${{S:'South',W:'West',N:'North',E:'East'}[V.k]} elevation">${s}</svg>`}
+function deco(kd,x,y,w,h,k){
+ let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${kd==='gar'?'e-garage':kd==='door'?'e-door':'e-glass'}"/>`;
+ if(kd==='win'){const n=Math.max(1,Math.round(w/(1.05*k)));for(let i=1;i<n;i++){const xx=f(x+w*i/n);s+=`<line x1="${xx}" x2="${xx}" y1="${y}" y2="${f(y+h)}" class="mu"/>`}}
+ if(kd==='slide'){const xx=f(x+w/2);s+=`<line x1="${xx}" x2="${xx}" y1="${y}" y2="${f(y+h)}" class="mu"/>`}
+ if(kd==='gar')for(let yy=y+.55*k;yy<y+h-2;yy+=.55*k)s+=`<line x1="${x}" x2="${f(x+w)}" y1="${f(yy)}" y2="${f(yy)}" class="gln"/>`;
+ if(kd==='door')s+=`<circle cx="${f(x+w*.8)}" cy="${f(y+h*.55)}" r="1.8" class="kn"/>`;
+ return s}
+
+/* ---------- shared 2D helpers ---------- */
+function kit(X,Y,k){
+ const K=v=>f(v*k);
+ const R=(a,b,c,d,cl,ex='')=>`<rect x="${X(Math.min(a,c))}" y="${Y(Math.min(b,d))}" width="${K(Math.abs(c-a))}" height="${K(Math.abs(d-b))}" class="${cl}"${ex}/>`;
+ const Ln=(a,b,c,d,cl)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" class="${cl}"/>`;
+ const C=(x,y,r,cl)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${K(r)}" class="${cl}"/>`;
+ const E=(x,y,rx,ry,cl)=>`<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${K(rx)}" ry="${K(ry)}" class="${cl}"/>`;
+ const Tx=(x,y,t,cl='lb',anc='middle')=>`<text x="${X(x)}" y="${Y(y)}" class="${cl}" text-anchor="${anc}">${t}</text>`;
+ const Ar=(pts,cl='ar')=>`<path d="M${pts.map(p=>X(p[0])+' '+Y(p[1])).join('L')}" class="${cl}" marker-end="url(#arr)"/>`;
+ const dH=(a,b,py,tx)=>{const x1=X(a),x2=X(b);return `<g class="dim"><line x1="${x1}" x2="${x2}" y1="${py}" y2="${py}"/><line x1="${f(x1-4)}" x2="${f(x1+4)}" y1="${py+4}" y2="${py-4}"/><line x1="${f(x2-4)}" x2="${f(x2+4)}" y1="${py+4}" y2="${py-4}"/><text x="${f((x1+x2)/2)}" y="${py-5}" text-anchor="middle">${tx}</text></g>`};
+ const dV=(a,b,px,tx)=>{const y1=Y(a),y2=Y(b),m=f((y1+y2)/2);return `<g class="dim"><line x1="${px}" x2="${px}" y1="${y1}" y2="${y2}"/><line x1="${px-4}" x2="${px+4}" y1="${f(y1+4)}" y2="${f(y1-4)}"/><line x1="${px-4}" x2="${px+4}" y1="${f(y2+4)}" y2="${f(y2-4)}"/><text x="${px-6}" y="${m}" text-anchor="middle" transform="rotate(-90 ${px-6} ${m})">${tx}</text></g>`};
+ return {K,R,Ln,C,E,Tx,Ar,dH,dV}}
+const north=(x,y)=>`<g class="na" transform="translate(${x} ${y})"><circle r="15"/><path d="M0 -12L6 8L0 3L-6 8z"/><text y="-19" text-anchor="middle" class="lb">N</text><text y="30" text-anchor="middle" class="sm">assumed</text></g>`;
+const scaleBar=(x,y,k)=>{let s=`<g class="sb">`;for(let i=0;i<4;i++)s+=`<rect x="${f(x+i*2.5*k)}" y="${y}" width="${f(2.5*k)}" height="5" style="fill:${i%2?'var(--bg)':'var(--ink)'}"/>`;return s+`<text x="${x}" y="${y-4}" class="sm">0</text><text x="${f(x+5*k)}" y="${y-4}" class="sm" text-anchor="middle">5</text><text x="${f(x+10*k)}" y="${y-4}" class="sm" text-anchor="middle">10 m</text></g>`};
+
+/* ---------- site ---------- */
+function siteSVG(){
+ const k=12.5,x0=-21,y0=-16,W=71,H=67.5,X=x=>f((x-x0)*k),Y=y=>f((y-y0)*k),vw=f(W*k),vh=f(H*k);
+ const {R,Ln,C,Tx,Ar,dH,dV}=kit(X,Y,k),Pg=(pts,cl,ex='')=>`<polygon points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" class="${cl}"${ex}/>`;
+ let s='';
+ s+=Pg([[-18,-12],[20,-12],[20,13],[0,13],[0,42],[-18,42]],'tu')+Pg([[0,13],[20,13],[20,42],[0,42]],'',' fill="url(#bankg)"')+Pg([[20,-12],[46,-12],[46,42],[20,42]],'tl');
+ s+=R(-21,43,50,50.5,'road')+Ln(-21,46.7,50,46.7,'rdc');
+ s+=Pg([[-14,1],[-2.4,1],[-2.4,12],[-9,12],[-9,43],[-14,43]],'pave')+Pg([[20,18],[37,18],[37,30],[28,30],[28,43],[22,43],[22,30],[20,30]],'pave');
+ for(const c of [.5,1,1.5,2,2.5]){const x=20*(GU-c)/(GU-GL);s+=Ln(x,13.4,x,42,'cnt')+Tx(x,41.2,'+'+c.toFixed(1),'cn')}
+ TREES.forEach(([x,y,r])=>s+=C(x,y,r,'tree'));
+ s+=R(19.7,-12,20,0,'pw');
+ s+=R(7,13,20,16,'pz')+R(18.85,16,19.95,20.48,'acc');for(let i=1;i<16;i++)s+=Ln(18.85,16+i*GO,19.95,16+i*GO,'trd');
+ s+=R(-.4,-.6,20,13.6,'rf')+Ln(-.4,6.5,20,6.5,'rdg')+R(20,-.6,36.6,18.6,'rf')+Ln(20,9,36.6,9,'rdg')+R(-2.65,3.15,0,6.75,'rf')+Ln(-2.65,4.95,0,4.95,'rdg');
+ s+=R(20.3,7.2,21.4,11.68,'accd');if(P.ext)s+=R(20.3,.3,25.45,4.24,'accd');
+ s+=`<rect x="${X(-18)}" y="${Y(-12)}" width="${f(64*k)}" height="${f(54*k)}" class="bnd"/>`;
+ s+=Tx(10,3.4,'House','bt')+Tx(10,4.6,'5 bed · 2 bath · 260 m²','sm')+Tx(10,9.3,'Upper level · FFL +3.000','lb')+Tx(10,10.5,'roof 20.0 × 14.2 · ridge east–west','sm');
+ s+=Tx(29.5,4.6,'Shed','bt')+Tx(29.5,5.8,'3 bays · 292 m²','sm')+Tx(29.5,13.3,'Lower level · FFL ±0.000','lb');
+ s+=Ar([[-11.5,49.2],[-11.5,14]])+Ar([[25,49.2],[25,24.5]])+Ar([[19.4,25.4],[19.4,16.6]],'ard')+Ar([[-7.4,4.95],[-3.1,4.95]]);
+ s+=`<text transform="translate(${X(-12.4)} ${Y(30)}) rotate(-90)" class="lb hal" text-anchor="middle">Upper drive to house entry</text>`;
+ s+=`<text transform="translate(${X(24.1)} ${Y(36.5)}) rotate(-90)" class="lb hal" text-anchor="middle">Lower drive to shed</text>`;
+ s+=Tx(17.9,24.6,'Walk-up: apron to deck','lb hal','end')+Tx(17.9,25.8,'external stair, 17 risers','sm hal','end');
+ s+=Tx(-8.4,3.6,'Entry','lb hal')+Tx(-8.4,8.5,'Entry court +2.85','sm hal')+Tx(31.5,24.4,'Apron ±0.00','lb hal')+Tx(31.5,25.6,'5 m door needs a clear run in','sm hal');
+ s+=Tx(22,10.5,'Internal stair','sm','start')+Tx(27.2,2.6,'Bed 5 extension','sm','start');
+ s+=Tx(10,30.6,'Graded bank, falls ~3 m','lb hal')+Ar([[3,32],[17,32]]);
+ s+=Tx(-6,-6.5,'Upper terrace +2.85','lb hal')+Tx(33,-6.5,'Lower ground ±0.00','lb hal')+Tx(19.2,-6.5,'Retaining wall','sm hal','end');
+ s+=Tx(14,48.6,'Road (assumed location)','lb')+Tx(45.6,41.2,'Boundary (indicative)','sm','end');
+ s+=dH(0,36.2,Y(-.6)-10,'36.2')+dV(-.6,18.6,X(37.4)+22,'19.2 roof');
+ s+=north(X(46.2),Y(-13.2))+scaleBar(X(-17),Y(-14.6),k);
+ return `<svg class="dw" viewBox="0 0 ${vw} ${vh}" width="${vw}" role="img" aria-label="Site plan showing the house on the upper terrace, the shed and apron on the lower ground, two drives and the stairs between levels">${s}</svg>`}
+
+/* ---------- plans ---------- */
+function planSVG(lv){
+ const k=26,x0=-3.4,y0=-2,W=41.4,H=24.6,ml=56,mt=58,mr=44,mb=40;
+ const X=x=>f(ml+(x-x0)*k),Y=y=>f(mt+(y-y0)*k),vw=f(ml+W*k+mr),vh=f(mt+H*k+mb);
+ const {K,R,Ln,C,E,Tx,Ar,dH,dV}=kit(X,Y,k),U=lv==='U',cut=U?4.2:1.3;
+ const wp=(w,cl)=>{const [a0,b0,a1,b1]=w.r,ax=w.ax,lo=ax==='x'?a0:b0,hi=ax==='x'?a1:b1,p0=ax==='x'?b0:a0,p1=ax==='x'?b1:a1;
+  const vis=w.op.filter(o=>{const zs=w.lvl+o.s,zh=w.lvl+o.h;return zs<cut+.5&&zh>cut});
+  const pts=[...new Set([lo,hi,...vis.flatMap(o=>[o.a,o.b])])].filter(v=>v>=lo&&v<=hi).sort((p,q)=>p-q);
+  const rr=(a,b,c)=>ax==='x'?R(a,p0,b,p1,c):R(p0,a,p1,b,c),ll=(a,q,b,q2,c)=>ax==='x'?Ln(a,q,b,q2,c):Ln(q,a,q2,b,c);
+  let s='';for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],m=(a+b)/2;if(!vis.some(o=>o.a<m&&o.b>m))s+=rr(a,b,cl)}
+  for(const o of vis){const pm=(p0+p1)/2;
+   if(o.k==='win')s+=rr(o.a,o.b,'ow')+ll(o.a,pm,o.b,pm,'og');
+   else if(o.k==='slide'){const m=(o.a+o.b)/2,d=(p1-p0)/5;s+=rr(o.a,o.b,'ow')+ll(o.a,pm-d,m+.15,pm-d,'og')+ll(m-.15,pm+d,o.b,pm+d,'og')}
+   else if(o.k==='gar')s+=ll(o.a,pm,o.b,pm,'ogd');
+   else if(o.k==='door'){const wd=o.b-o.a,h=o.hinge==='a'?o.a:o.b,ot=o.hinge==='a'?o.b:o.a,fc=o.side>0?p1:p0,tip=fc+o.side*wd;
+    const pp=(u,v)=>ax==='x'?[X(u),Y(v)]:[X(v),Y(u)],[hx,hy]=pp(h,fc),[lx,ly]=pp(h,tip),[ox,oy]=pp(ot,fc),sw=((lx-hx)*(oy-hy)-(ly-hy)*(ox-hx))>0?1:0;
+    s+=`<line x1="${hx}" y1="${hy}" x2="${lx}" y2="${ly}" class="dl"/><path d="M${lx} ${ly}A${K(wd)} ${K(wd)} 0 0 ${sw} ${ox} ${oy}" class="da"/>`}}
+  return s};
+ const bed=(x0,y0,x1,y1,hd)=>{let o=R(x0,y0,x1,y1,'fx');const h=y1-y0,n=h>1.7?2:1,ph=(h-.16)/n,px=hd==='W'?x0+.08:x1-.48;for(let i=0;i<n;i++)o+=R(px,y0+.08+i*ph+.02,px+.4,y0+.08+(i+1)*ph-.02,'fx',` rx="${K(.06)}"`);const fl=hd==='W'?x0+.7:x1-.7;return o+Ln(fl,y0,fl,y1,'fxl')};
+ const robe=(a,b,c,d)=>R(a,b,c,d,'fx')+Ln(a+.05,(b+d)/2,c-.05,(b+d)/2,'fxd');
+ const car=(x0,y0,x1,y1,cl='fx')=>R(x0,y0,x1,y1,cl,` rx="${K(.35)}"`)+Ln(x0+.15,y0+(y1-y0)*.62,x1-.15,y0+(y1-y0)*.62,cl==='fx'?'fxl':'fxd')+Ln(x0+.2,y0+(y1-y0)*.25,x1-.2,y0+(y1-y0)*.25,cl==='fx'?'fxl':'fxd');
+ const stair=(x0,y0,x1,y1,down)=>{let o=R(x0,y0,x1,y1,'acc');for(let i=1;i<16;i++)o+=Ln(x0,y0+i*GO,x1,y0+i*GO,'trd');const xm=(x0+x1)/2;return o+Ar(down?[[xm,y0+.3],[xm,y1-.3]]:[[xm,y1-.3],[xm,y0+.3]])};
+ let s='';
+ if(U){
+  s+=R(7,13,20,16,'pz');for(let y=13.3;y<16;y+=.3)s+=Ln(7,y,20,y,'brd');s+=C(9.4,14.5,.55,'fx')+C(11,14.5,.55,'fx');
+  s+=R(-2.4,3.35,0,6.55,'pz')+R(-2.3,3.45,-2.1,3.65,'pw')+R(-2.3,6.25,-2.1,6.45,'pw');
+  if(P.ext)s+=R(20.3,.3,25.39,4.24,'accf');
+  s+=bed(.3,.7,2.33,2.23,'W')+robe(.4,3.64,2.6,4.24)+bed(5.51,.7,7.54,2.23,'E')+robe(5.05,3.64,7.45,4.24)+bed(10.46,.7,12.49,2.23,'W')+robe(10.55,3.64,13.05,4.24)+robe(15.45,3.64,17.85,4.24);
+  s+=P.ext?R(14.4,.36,16.4,.96,'fx')+C(15.4,1.35,.24,'fx')+R(17.4,.4,17.94,2.6,'fx'):bed(15.91,.7,17.94,2.23,'E');
+  s+=R(7.72,.36,9.42,1.11,'fx')+R(7.84,.46,9.3,1.01,'fx',` rx="${K(.2)}"`)+R(9.5,.36,10.34,1.2,'fx')+Ln(9.5,.36,10.34,1.2,'fxl')+R(7.66,2,8.21,3.3,'fx')+E(7.95,2.65,.18,.24,'fx')+R(10.12,2.4,10.34,2.9,'fx')+E(9.86,2.65,.28,.2,'fx');
+  s+=R(19.4,.36,20,3.2,'fx')+R(19.42,.42,19.98,.98,'fx')+C(19.7,.7,.2,'fx')+R(19.42,1.04,19.98,1.6,'fx')+C(19.7,1.32,.2,'fx');
+  s+=R(.36,5.82,1.5,6.95,'fx')+Ln(.36,5.82,1.5,6.95,'fxl')+R(1.7,5.86,3.08,6.62,'fx',` rx="${K(.3)}"`)+R(.36,7.15,.9,8.55,'fx')+E(.63,7.5,.16,.2,'fx')+E(.63,8.2,.16,.2,'fx')+R(2.92,7.3,3.14,7.8,'fx')+E(2.66,7.55,.26,.19,'fx');
+  s+=R(3.26,5.8,3.76,8.6,'fx')+R(3.8,8.1,4.94,8.6,'fx');
+  s+=bed(3.91,9.8,5.94,11.63,'E')+R(5.44,9.3,5.94,9.74,'fx')+R(5.44,11.69,5.94,12.13,'fx')+C(1.2,12.0,.35,'fx');
+  s+=R(6.06,8.6,6.5,10.6,'fx')+R(6.5,8.8,6.85,10.4,'fxd')+R(9.4,8.4,10.3,11,'fx',` rx="${K(.12)}"`)+R(7.7,9.1,8.7,10.3,'fx')+R(7.4,7.2,8.2,7.95,'fx',` rx="${K(.12)}"`)+R(7.1,8,10.6,11.4,'fxd');
+  s+=R(12.2,9.1,14.6,10.1,'fx');for(let i=0;i<3;i++)s+=R(12.35+i*.8,8.55,12.85+i*.8,9,'fx')+R(12.35+i*.8,10.2,12.85+i*.8,10.65,'fx');
+  s+=R(19.35,8.9,20,12.05,'fx')+R(15.2,12.05,20,12.7,'fx')+R(19.3,7.96,20,8.86,'fx')+Ln(19.3,7.96,20,8.86,'fxl')+R(15.9,9.6,18.6,10.7,'fx')+R(17,12.15,17.8,12.55,'fx',` rx="${K(.08)}"`);
+  for(const [a,b] of [[19.55,10.1],[19.82,10.1],[19.55,10.5],[19.82,10.5]])s+=C(a,b,.09,'fx');
+  s+=R(18.26,5.76,20,6.2,'fx')+R(19.56,6.2,20,7.84,'fx');
+  s+=car(22.2,12.4,24.1,17.2,'fxd')+car(27.15,11.6,29.05,16.4,'fxd')+R(32.05,6.6,34.55,16.8,'fxd',` rx="${K(.25)}"`);
+  s+=Tx(30.4,9.3,'Open to shed below','rn')+Tx(30.4,9.85,'about 6.0 m clear to the eaves','ra');
+  if(P.ext){s+=bed(20.3,.7,22.33,2.23,'W')+R(24.79,.4,25.39,2.9,'fx')+Ln(25.09,.45,25.09,2.85,'fxd')+R(22.9,.36,24.2,.9,'fx')+R(20.3,.3,25.45,7.2,'mz')+Ln(21.4,7.2,25.45,7.2,'rl2')+Ln(25.45,4.36,25.45,7.2,'rl2')}
+  else s+=R(20.3,4.3,22.6,7.2,'mz')+Ln(21.4,7.2,22.6,7.2,'rl2')+Ln(22.6,4.3,22.6,7.2,'rl2')+Ln(20.3,4.3,22.6,4.3,'rl2');
+  s+=stair(20.3,7.2,21.4,11.68,true)+stair(18.85,16,19.95,20.48,true);
+  s+=Ln(7,16,18.85,16,'rl2')+Ln(7,13,7,16,'rl2');
+ }else{
+  s+=R(0,0,20,13,'earth')+`<rect x="${X(0)}" y="${Y(0)}" width="${K(20)}" height="${K(13)}" fill="url(#hatch)"/>`+R(0,0,20,13,'dsh')+R(7,13,20,16,'dsh')+R(-2.4,3.35,0,6.55,'dsh');
+  s+=R(20,18,36.2,22.4,'pz2')+R(19.7,y0,20,0,'pw');
+  s+=R(20.3,14.7,25.3,17.7,'trk')+R(25.6,14.7,30.6,17.7,'trk')+R(30.9,12.7,35.9,17.7,'trk');
+  s+=car(22.2,12.4,24.1,17.2)+car(27.15,11.6,29.05,16.4)+R(32.05,6.6,34.55,16.8,'fx',` rx="${K(.25)}"`)+R(32.35,6.9,34.25,9,'fx')+Ln(33.3,9,33.3,16.5,'fxl');
+  if(P.ext)s+=R(21.4,.36,25.2,1,'fx')+R(20.36,1.5,20.96,6.8,'fx')+R(20.3,.3,25.45,7.2,'dsh')+R(25.25,6.95,25.45,7.15,'pw')+R(25.25,3.5,25.45,3.7,'pw');
+  else s+=R(20.3,4.3,22.6,7.2,'dsh')+R(22.4,6.95,22.6,7.15,'pw');
+  s+=stair(20.3,7.2,21.4,11.68,false)+stair(18.85,16,19.95,20.48,false);
+ }
+ for(const w of EXT()){if(!U&&!w.shed)continue;s+=wp(w,!U&&w.jn?'pwc':'pw')}
+ if(U)for(const w of INT())s+=wp(w,'pi');
+ if(U){
+  for(const [n,a,b,c,d,lx,ly,sm] of ROOMS()){const ar=(c-a)*(d-b);s+=Tx(lx,ly,n,sm?'rs':'rn')+Tx(lx,ly+.5,f1(ar)+' m²','ra')}
+  s+=Tx(10.5,5.18,'Hall / gallery','rn')+Tx(1.15,5.18,'Entry','rs')+Tx(12.6,6.55,'Open-plan living, dining, kitchen · 93 m²','rn');
+  s+=Tx(8.4,12.25,'Living','lb')+Tx(13.4,11.55,'Dining','lb')+Tx(17.25,11.55,'Kitchen','lb')+Tx(15.3,14.75,'Deck +2.95 · 39 m²','lb')+Tx(-1.2,7.3,'Porch','rs');
+  if(P.ext)s+=Tx(23.4,2.95,'Bed 5 · extension','rn ok')+Tx(23.4,3.45,f1(5.09*3.94)+' m² on mezzanine','ra ok')+Tx(23.4,5.85,'Landing / loft','rn')+Tx(23.4,6.35,'+3.000 · door from hall','ra');
+  else s+=Tx(21.45,5.6,'Landing','rs')+Tx(21.45,6.05,'+3.000','ra')+Tx(23,5.1,'door from hall','sm','start');
+  s+=Tx(21.6,10,'Stair down','sm','start')+Tx(21.6,10.5,'17 risers','sm','start')+Tx(18.6,19.4,'Down to apron','sm','end');
+ }else{
+  s+=Tx(10,6.2,'Upper terrace, house above','rn')+Tx(10,6.75,'House FFL +3.000 · ground +2.85','ra')+Tx(13.5,14.7,'Deck above','sm');
+  if(P.ext)s+=Tx(23.5,2.9,'Workshop / store','rn')+Tx(23.5,3.4,'2.75 m clear','ra');
+  s+=Tx(23.3,9.4,'Bay 1','rn')+Tx(23.3,9.9,'car','ra')+Tx(28.1,9.4,'Bay 2','rn')+Tx(28.1,9.9,'car or boat','ra')+Tx(33.3,4.1,'Bay 3','rn')+Tx(33.3,4.6,'RV, boat or caravan','ra');
+  s+=Tx(30.5,1.6,'Shed floor FFL ±0.000','lb')+Tx(28.1,21.5,'Apron ±0.00','lb')+Tx(21.55,12.15,'Up to house','sm','start')+Tx(18.6,19.4,'Up to deck','sm','end');
+ }
+ s+=dH(0,20,Y(0)-34,'20.0 house')+dH(20,36.2,Y(0)-34,'16.2 shed')+dH(0,36.2,Y(0)-58,'36.2 overall');
+ s+=dV(0,13,40,'13.0')+dV(0,18,X(36.2)+16,'18.0');
+ for(const [a,b] of [[20.3,25.3],[25.6,30.6],[30.9,35.9]])s+=dH(a,b,Y(18)+22,'5.0 door');
+ if(U)s+=dV(13,16,X(7)-12,'3.0');
+ const sec=(lab,x1,y1,x2,y2,dx,dy)=>{let o=`<g class="sec"><line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" class="sl"/>`;
+  for(const [x,y] of [[x1,y1],[x2,y2]]){const cx=X(x),cy=Y(y),tx=f(cx+dx*14),ty=f(cy+dy*14);o+=`<polygon points="${f(cx+dx*20)},${f(cy+dy*20)} ${f(cx+dy*8)},${f(cy-dx*8)} ${f(cx-dy*8)},${f(cy+dx*8)}"/><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${f(cy+4)}" text-anchor="middle">${lab}</text>`}
+  return o+'</g>'};
+ s+=sec('A',-2.85,2.3,37.65,2.3,0,-1)+sec('B',20.85,-.62,20.85,21.9,-1,0);
+ s+=north(f(vw-30),30)+scaleBar(ml,f(vh-14),k);
+ s+=`<text x="${ml}" y="22" class="lb">${U?'Upper level · house FFL +3.000':'Lower level · shed FFL ±0.000'}</text>`;
+ return `<svg class="dw" viewBox="0 0 ${vw} ${vh}" width="${vw}" role="img" aria-label="${U?'Upper level floor plan':'Lower level floor plan'}">${s}</svg>`}
+
+/* ---------- sections ---------- */
+const fig=(X,Y,u,z)=>`<circle cx="${X(u)}" cy="${Y(z+1.63)}" r="${f(.12*24)}" class="fig"/><rect x="${f(X(u)-.2*24)}" y="${Y(z+1.48)}" width="${f(.4*24)}" height="${f(1.48*24)}" rx="4" class="fig"/>`;
+function secFrame(u0,u1,zmin,ztop){const k=24,ml=10,mr=150,mt=8,mb=10,X=u=>f(ml+(u-u0)*k),Y=z=>f(mt+(ztop-z)*k);return{k,X,Y,vw:f(ml+(u1-u0)*k+mr),vh:f(mt+(ztop-zmin)*k+mb),ul:u1}}
+function lvls(X,Y,u0,u1,list){return list.map(([z,tx])=>`<line x1="${X(u0)}" x2="${f(X(u1)+6)}" y1="${Y(z)}" y2="${Y(z)}" class="lvl"/><text x="${f(X(u1)+10)}" y="${f(Y(z)+4)}" class="sm">${tx}</text>`).join('')}
+function secA(){
+ const t=T(),D=DD(),y=2.3,zr=PL+y*t,u0=-4.4,u1=38.6,zmin=-2,ztop=zr+D+1.4;
+ const {X,Y,vw,vh}=secFrame(u0,u1,zmin,ztop),k=24;
+ const R=(a,b,c,d,cl)=>`<rect x="${X(Math.min(a,c))}" y="${Y(Math.max(b,d))}" width="${f(Math.abs(c-a)*k)}" height="${f(Math.abs(d-b)*k)}" class="${cl}"/>`;
+ const Tx=(u,z,tx,cl='lb',anc='middle')=>`<text x="${X(u)}" y="${Y(z)}" class="${cl}" text-anchor="${anc}">${tx}</text>`;
+ const PG=(pts,cl,ex='')=>`<polygon points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" class="${cl}"${ex}/>`;
+ const {dV}=kit(X,Y,k);
+ let s=lvls(X,Y,u0,u1,[[0,'Lower FFL ±0.000'],[UP,'Upper FFL +3.000'],[PL,'Ceiling / plate +6.000']]);
+ const up=[[u0,GU],[20,GU],[20,zmin],[u0,zmin]],lo=[[20.3,GL],[u1,GL],[u1,zmin],[20.3,zmin]];
+ s+=PG(up,'gnd')+PG(up,'',' fill="url(#hatch)"')+PG(lo,'gnd')+PG(lo,'',' fill="url(#hatch)"');
+ s+=`<polyline points="${X(u0)},${Y(GU)} ${X(0)},${Y(GU)}" class="gl2"/><polyline points="${X(36.2)},${Y(GL)} ${X(u1)},${Y(GL)}" class="gl2"/>`;
+ if(P.ext)s+=R(20.3,3,25.39,5.75,'accf');
+ for(const w of EXT().filter(w=>w.ax==='x'&&w.out<0))for(const o of w.op)s+=R(o.a,w.lvl+o.s,o.b,w.lvl+o.h,'bey');
+ const bedS=(a,b,hx)=>R(a,UP,b,UP+.55,'bey')+R(hx-.06,UP,hx+.06,UP+1.05,'bey');
+ s+=bedS(.3,2.33,.36)+bedS(5.51,7.54,7.48)+bedS(10.46,12.49,10.52)+(P.ext?bedS(20.3,22.33,20.36)+R(21.4,0,25.2,.9,'bey'):bedS(15.91,17.94,17.88))+R(7.72,UP,9.42,UP+.55,'bey')+R(19.4,UP,20,UP+.9,'bey');
+ s+=`<line x1="${X(20.3)}" x2="${X(35.9)}" y1="${Y(PL)}" y2="${Y(PL)}" class="bey"/>`;
+ s+=R(0,-.3,.3,2.95,'cutc')+R(0,2.95,.3,3.9,'cut')+R(.13,3.9,.17,5.4,'cut')+R(0,5.4,.3,zr,'cut');
+ s+=R(.3,2.8,20,3,'cut')+[3.8,7.6,10.4,14.2,18].map(x=>R(x-.06,UP,x+.06,PL,'cut')).join('')+R(.3,PL,20,PL+.06,'cut');
+ s+=R(-.4,zr,36.6,zr+D,'cut')+R(20,-.6,20.3,UP,'cutc')+R(20,UP,20.3,zr,'cut')+R(20.3,-.15,35.9,0,'cut')+R(35.9,2.1,36.2,zr,'cut')+R(36.02,0,36.08,2.1,'cut')+R(35.9,-.6,36.2,GL,'cutc');
+ if(P.ext)s+=R(20.3,2.75,25.45,3,'cut')+R(25.39,UP,25.51,5.75,'cut')+R(20.3,5.75,25.45,5.8,'cut');
+ s+=fig(X,Y,4.4,UP)+fig(X,Y,29,0)+(P.ext?fig(X,Y,24.2,UP):fig(X,Y,23.4,0));
+ [['Bed 2',2.05],['Bed 3',5.7],['Bath',8.9],['Bed 4',12.3],[P.ext?'Study':'Bed 5',16.1],['Laundry',19.05]].forEach(([n,u])=>s+=Tx(u,UP+2.0,n,n==='Laundry'?'rs':'rn'));
+ if(P.ext)s+=Tx(22.9,UP+2.0,'Bed 5 · extension','rn ok')+Tx(23,1.55,'Workshop / store','rn')+Tx(23,1.1,'2.75 m clear','ra');
+ s+=Tx(28.1,3.3,'Bay 2','rn')+Tx(33.1,3.3,'Bay 3 (RV)','rn')+Tx(30.6,PL-.6,'Shed open to the roof','sm')+Tx(-2.2,1.4,'Upper terrace','sm hal')+Tx(10,PL+.22,'Roof space','sm');
+ s+=Tx(20.15,-1.1,'Junction / retaining wall','sm hal','middle');
+ s+=dV(UP,PL,X(-1.3),'3.0')+dV(0,UP,X(37.15),'3.0 step')+dV(0,PL,X(38.2),'6.0 to eaves');
+ return `<svg class="dw" viewBox="0 0 ${vw} ${vh}" width="${vw}" role="img" aria-label="Section A through the bedrooms, junction wall and shed">${s}</svg>`}
+function secB(){
+ const t=T(),D=DD(),zR=PL+9*t,u0=-22.6,u1=3.2,zmin=-2,ztop=zR+D+1.4;
+ const {X:Xu,Y,vw,vh}=secFrame(u0,u1,zmin,ztop),k=24,X=y=>Xu(-y);
+ const R=(a,b,c,d,cl)=>`<rect x="${X(Math.max(a,c))}" y="${Y(Math.max(b,d))}" width="${f(Math.abs(c-a)*k)}" height="${f(Math.abs(d-b)*k)}" class="${cl}"/>`;
+ const Tx=(y,z,tx,cl='lb',anc='middle')=>`<text x="${X(y)}" y="${Y(z)}" class="${cl}" text-anchor="${anc}">${tx}</text>`;
+ const PG=(pts,cl,ex='')=>`<polygon points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" class="${cl}"${ex}/>`;
+ const {dV}=kit(Xu,Y,k);
+ let s=lvls(Xu,Y,u0,u1,[[0,'Lower FFL ±0.000'],[UP,'Landing / upper +3.000'],[PL,'Eaves +6.000'],[zR+D,'Shed ridge +'+f2(zR+D)]]);
+ const gp=[[-u1,GL],[-u0,GL],[-u0,zmin],[-u1,zmin]];
+ s+=PG(gp,'gnd')+PG(gp,'',' fill="url(#hatch)"')+`<polyline points="${X(-u1)},${Y(GL)} ${X(0)},${Y(GL)}" class="gl2"/><polyline points="${X(18)},${Y(GL)} ${X(-u0)},${Y(GL)}" class="gl2"/>`;
+ s+=R(.3,0,13,UP,'bc')+`<line x1="${X(.3)}" x2="${X(17.7)}" y1="${Y(PL)}" y2="${Y(PL)}" class="bey"/>`+R(4.5,UP,5.4,UP+2.1,'bey')+R(4.55,UP,4.6,UP+2.1,'bey');
+ const zs=y=>2.95-(y-16)/GO*RS;s+=`<polyline points="${X(18)},${Y(zs(18))} ${X(20.48)},${Y(.12)} ${X(20.48)},${Y(GL)}" class="bey"/>`;
+ if(P.ext)s+=R(.3,UP,4.24,5.75,'accf')+R(.7,UP,2.23,UP+.55,'bey');
+ let st=[[7.2,UP]];for(let i=0;i<16;i++){const y=7.2+i*GO,z=UP-(i+1)*RS;st.push([y,z+RS],[y,z],[y+GO,z])}st.push([11.68,UP-16*RS],[11.68,0],[11.2,0],[7.2,UP-.42]);
+ s+=PG(st,'acc');
+ s+=PG([[-.6,PL-.6*t],[9,zR],[18.6,PL-.6*t],[18.6,PL-.6*t+D],[9,zR+D],[-.6,PL-.6*t+D]],'cut');
+ s+=R(0,GL,.3,PL+.3*t,'cut')+R(17.7,UP,18,PL+.3*t,'cut')+R(17.75,0,17.8,UP,'cut')+R(.3,-.15,17.7,0,'cut')+R(0,-.6,.3,GL,'cutc')+R(17.7,-.6,18,GL,'cutc');
+ s+=P.ext?R(.3,2.75,7.2,3,'cut')+R(4.24,UP,4.36,5.75,'cut')+R(.3,5.75,4.24,5.8,'cut'):R(4.3,2.75,7.2,3,'cut');
+ s+=fig(X,Y,6.3,UP)+fig(X,Y,16.4,0);
+ if(P.ext)s+=Tx(2.27,UP+2.0,'Bed 5 · ext.','rn ok')+Tx(3.75,1.6,'Workshop / store','rs')+Tx(3.75,1.15,'2.75 m clear','ra');
+ s+=Tx(4.5,UP+2.35,'Door from house hall','sm hal','end')+Tx(6.3,UP+.22,'Landing','rs hal')+Tx(9.3,4.25,'Stair: 17 risers × 176 mm','sm','end')+Tx(9.3,3.8,'16 treads × 280 mm','sm','end');
+ s+=Tx(15.6,3.3,'Bay 1','rn')+Tx(20,2.2,'Deck stair','sm','middle')+Tx(9,zR+D+.55,'Shed roof','sm');
+ s+=Tx(-u1+.2,zmin+.5,'N','rn','start')+Tx(-u0-.2,zmin+.5,'S','rn','end');
+ s+=dV(0,UP,Xu(-17.2),'3.0');
+ return `<svg class="dw" viewBox="0 0 ${vw} ${vh}" width="${vw}" role="img" aria-label="Section B through the internal stair">${s}</svg>`}
+
+/* ---------- numbers ---------- */
+function stats(){
+ const t=T(),D=DD(),sr=PL+9*t+D,mz=P.ext?5.15*6.9:2.3*2.9;
+ $('#pv').textContent=(+P.pitch).toFixed(1).replace('.0','')+'°';
+ $('#kf').innerHTML=[['260 m²','House, 20.0 × 13.0 m, 5 bed, 2 bath'],['292 m²','Shed, 16.2 × 18.0 m, 3 bays'],['3.0 m','Level change, house to shed floor'],[f1(mz)+' m²',P.ext?'Mezzanine: Bed 5, landing, loft':'Stair landing only'],['+'+f1(sr)+' m','Shed ridge above the lower slab']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ const rows=[['hd','Upper level · house'],...ROOMS().map(r=>[r[0],f1(r[3]-r[1])+' × '+f1(r[4]-r[2]),(r[3]-r[1])*(r[4]-r[2])]),['Hall / gallery','19.7 × 1.3',19.7*1.28],['Open-plan living, dining, kitchen','13.9 × 6.9',93.1],
+  ['tot','House gross floor area','20.0 × 13.0',260],['hd','Lower level · shed'],['Bays 1–3 (doors 5.0 × 3.0, 5.0 × 3.0, 5.0 × 5.0)','15.6 × 17.4',15.6*17.4],
+  ...(P.ext?[['Mezzanine: Bed 5 extension','5.1 × 3.9',5.09*3.94],['Mezzanine: landing and loft','5.2 × 2.8',5.15*2.84]]:[['Stair landing','2.3 × 2.9',2.3*2.9]]),
+  ['tot','Shed gross floor area','16.2 × 18.0',291.6],['hd','Outside'],['Deck','13.0 × 3.0',39],['Entry porch','2.4 × 3.2',7.7],['Apron in front of shed','17.0 × 12.0',204]];
+ $('#sched tbody').innerHTML=rows.map(r=>r[0]==='hd'?`<tr class="hd2"><td colspan="3">${r[1]}</td></tr>`:r[0]==='tot'?`<tr class="tot"><td>${r[1]}</td><td>${r[2]}</td><td class="n">${f1(r[3])}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${f1(r[2])}</td></tr>`).join('')}
+
+/* ---------- 3D ---------- */
+let G3=null;
+function init3D(){
+ const host=$('#m3');if(!window.THREE||!THREE.OrbitControls){host.classList.add('nolib');return}
+ const TH=THREE,cv=host.querySelector('canvas'),lay=host.querySelector('.lbls');
+ const ren=new TH.WebGLRenderer({canvas:cv,antialias:true});
+ ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));ren.shadowMap.enabled=true;ren.shadowMap.type=TH.PCFSoftShadowMap;
+ const sc=new TH.Scene(),cam=new TH.PerspectiveCamera(30,1,.5,900),ctl=new TH.OrbitControls(cam,cv);
+ ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=8;ctl.maxDistance=240;ctl.screenSpacePanning=true;
+ sc.add(new TH.HemisphereLight(0xffffff,0x8c887a,.6));
+ const sun=new TH.DirectionalLight(0xffffff,.72);sun.position.set(-26,58,42);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:1,far:220});sun.shadow.bias=-.0004;sun.target.position.set(14,0,16);sc.add(sun,sun.target);
+ const mat=(c,o)=>new TH.MeshStandardMaterial(Object.assign({color:c,roughness:.92,metalness:0,side:TH.DoubleSide},o));
+ const M={wall:mat(0xf4f3ef),iwall:mat(0xfbfbf8),conc:mat(0xb7b6af),roof:mat(0x3a3d40,{roughness:.85}),glass:mat(0x4a5960,{roughness:.2,metalness:.25}),garage:mat(0x34383b),door:mat(0x1f2123),deck:mat(0xb88d61),cedar:mat(0xa5734a),floor:mat(0xd8c29e),sfloor:mat(0xc8c7c0),acc:mat(0xffe600,{roughness:.7}),car:mat(0x8a9196,{roughness:.5}),rv:mat(0xe9e8e2),bed:mat(0xe2ded5),ground:mat(0xc9cfb6),pave:mat(0xe2e1db),road:mat(0x8a8984),base:mat(0xa69f8e),tree:mat(0x7f9170),trunk:mat(0x7e6f5c),person:mat(0x50565a),rail:mat(0x1b1d1f)};
+ const UNIT=new TH.BoxGeometry(1,1,1);
+ const tris=(pos,m)=>{const g=new TH.BufferGeometry();g.setAttribute('position',new TH.Float32BufferAttribute(pos,3));g.computeVertexNormals();const me=new TH.Mesh(g,m);me.receiveShadow=true;return me};
+ const drape=(poly,hf,m,lift=0)=>{const tr=TH.ShapeUtils.triangulateShape(poly.map(p=>new TH.Vector2(p[0],p[1])),[]),pos=[];for(const t3 of tr)for(const i of t3){const [x,y]=poly[i];pos.push(x,hf(x,y)+lift,y)}return tris(pos,m)};
+ const skirt=(pts,m)=>{const pos=[];for(let i=0;i<pts.length-1;i++){const [x1,y1,z1]=pts[i],[x2,y2,z2]=pts[i+1];pos.push(x1,z1,y1,x2,z2,y2,x2,-3,y2,x1,z1,y1,x2,-3,y2,x1,-3,y1)}return tris(pos,m)};
+ const site=new TH.Group(),bank=(x)=>GU-(GU-GL)*x/20;
+ site.add(drape([[-18,-12],[20,-12],[20,13],[0,13],[0,50],[-18,50]],()=>GU,M.ground),drape([[0,13],[20,13],[20,50],[0,50]],bank,M.ground),drape([[20,-12],[46,-12],[46,50],[20,50]],()=>GL,M.ground));
+ site.add(drape([[-18,43],[0,43],[0,50],[-18,50]],()=>GU,M.road,.02),drape([[0,43],[20,43],[20,50],[0,50]],bank,M.road,.02),drape([[20,43],[46,43],[46,50],[20,50]],()=>GL,M.road,.02));
+ site.add(drape([[-14,1],[-2.4,1],[-2.4,12],[-9,12],[-9,43],[-14,43]],()=>GU,M.pave,.03),drape([[20,18],[37,18],[37,30],[28,30],[28,43],[22,43],[22,30],[20,30]],()=>GL,M.pave,.03));
+ site.add(skirt([[-18,50,GU],[-18,-12,GU],[20,-12,GU]],M.base),skirt([[20,-12,GL],[46,-12,GL],[46,50,GL],[20,50,GL]],M.base),skirt([[20,50,GL],[0,50,GU],[-18,50,GU]],M.base));
+ for(const [x,y,r] of TREES){const z=hg(x,y),h=r*2.8,c=new TH.Mesh(new TH.ConeGeometry(r,h,9),M.tree);c.position.set(x,z+.9+h/2,y);c.castShadow=true;const tr=new TH.Mesh(new TH.CylinderGeometry(.18,.22,1.2,6),M.trunk);tr.position.set(x,z+.6,y);site.add(c,tr)}
+ for(const [x,y,z] of [[-4.6,4.4,GU],[24.6,23,GL],[12.4,14.4,2.95],[-3.2,9.5,GU]]){const b=new TH.Mesh(new TH.CylinderGeometry(.2,.24,1.4,10),M.person);b.position.set(x,z+.7,y);const h=new TH.Mesh(new TH.SphereGeometry(.15,12,8),M.person);h.position.set(x,z+1.6,y);b.castShadow=h.castShadow=true;site.add(b,h)}
+ site.traverse(o=>{if(o.isMesh)o.receiveShadow=true});sc.add(site);
+ const prismGeo=q=>{const p=q.pts,n=p.length,pos=[],v=(x,[y,z])=>[x,z,y],tri=(A,B,C)=>pos.push(...A,...B,...C);
+  for(let i=1;i<n-1;i++){tri(v(q.a0,p[0]),v(q.a0,p[i]),v(q.a0,p[i+1]));tri(v(q.a1,p[0]),v(q.a1,p[i+1]),v(q.a1,p[i]))}
+  for(let i=0;i<n;i++){const A=p[i],B=p[(i+1)%n];tri(v(q.a0,A),v(q.a1,A),v(q.a1,B));tri(v(q.a0,A),v(q.a1,B),v(q.a0,B))}
+  const g=new TH.BufferGeometry();g.setAttribute('position',new TH.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g};
+ const LB=[['House · upper level +3.0',()=>[11,5,PL+6.5*T()+.9]],['Shed · lower level ±0.0',()=>[33.5,9,PL+9*T()+.9]],['Bed 5 extension (mezzanine)',()=>[22.9,2.3,4.6],1,()=>P.ext],['Internal stair',()=>[20.85,9.6,2.2],1],['Deck stair to apron',()=>[19.4,19.5,1.6],1,0,1],['Entry porch',()=>[-2.6,4.95,5.2],0,0,1],['Retaining wall',()=>[19.9,-9,3.1],0,0,1]];
+ const labs=LB.map(([tx,p,a,on,occ])=>{const el=document.createElement('div');el.className='l3'+(a?' a':'');el.innerHTML=`<i></i><span></span>`;el.querySelector('span').textContent=tx;lay.appendChild(el);return{el,p,occ,on:on||(()=>1)}});
+ const st={roof:1,lab:1,bld:null,tops:[]},vec=new TH.Vector3(),ray=new TH.Raycaster(),wp=new TH.Vector3();
+ function render(){ren.render(sc,cam);const w=host.clientWidth,h=host.clientHeight;
+  for(const L of labs){const [x,y,z]=L.p();vec.set(x,z,y).project(cam);let vis=st.lab&&L.on()&&vec.z<1&&Math.abs(vec.x)<1.02&&Math.abs(vec.y)<1.02;if(vis&&L.occ&&st.bld){wp.set(x,z,y);const d=wp.distanceTo(cam.position);ray.set(cam.position,wp.clone().sub(cam.position).normalize());ray.far=d-.6;if(ray.intersectObject(st.bld,true).some(h=>h.object.visible))vis=false}L.el.style.display=vis?'':'none';if(vis)L.el.style.transform=`translate(${f((vec.x+1)/2*w)}px,${f((1-vec.y)/2*h)}px)`}}
+ function build(){
+  if(st.bld){sc.remove(st.bld);st.bld.traverse(o=>{if(o.geometry&&o.geometry!==UNIT)o.geometry.dispose()})}
+  const g=new TH.Group(),tops=[],bal=[];
+  for(const q of PR){if(q.m==='outline')continue;
+   if(q.t==='box'){const me=new TH.Mesh(UNIT,M[q.m]||M.wall);me.scale.set(Math.max(q.x1-q.x0,.001),Math.max(q.z1-q.z0,.001),Math.max(q.y1-q.y0,.001));me.position.set((q.x0+q.x1)/2,(q.z0+q.z1)/2,(q.y0+q.y1)/2);me.castShadow=q.m!=='glass';me.receiveShadow=true;g.add(me);if(q.top)tops.push(me)}
+   else if(q.t==='prism'){const me=new TH.Mesh(prismGeo(q),M[q.m]||M.wall);me.castShadow=me.receiveShadow=true;g.add(me);if(q.top)tops.push(me)}
+   else{const a=new TH.Vector3(q.a[0],q.a[2]+q.h,q.a[1]),b=new TH.Vector3(q.b[0],q.b[2]+q.h,q.b[1]),len=a.distanceTo(b),me=new TH.Mesh(UNIT,M.rail);me.scale.set(.05,.05,len);me.position.copy(a).add(b).multiplyScalar(.5);me.lookAt(b);me.castShadow=true;g.add(me);
+    const n=Math.max(2,Math.round(len/.13));for(let i=0;i<=n;i++){const tt=i/n;bal.push([q.a[0]+(q.b[0]-q.a[0])*tt,q.a[1]+(q.b[1]-q.a[1])*tt,q.a[2]+(q.b[2]-q.a[2])*tt,q.h])}}}
+  const im=new TH.InstancedMesh(UNIT,M.rail,bal.length),m4=new TH.Matrix4(),qq=new TH.Quaternion(),sv=new TH.Vector3(),pv=new TH.Vector3();
+  bal.forEach(([x,y,z,h],i)=>{m4.compose(pv.set(x,z+h/2,y),qq,sv.set(.025,h,.025));im.setMatrixAt(i,m4)});im.castShadow=true;g.add(im);
+  st.bld=g;st.tops=tops;sc.add(g);tops.forEach(m=>m.visible=!!st.roof);render()}
+ const V3={aerial:[[52,29,50],[17,2.5,10]],front:[[18,6.5,56],[18,4,10]],entry:[[-25,8.5,34],[10,2.6,11]],rear:[[48,22,-34],[16,3,6]]};
+ function go(kk){const [p,t]=V3[kk],a=cam.aspect||1.6,m=a<1.3?Math.min(2.2,1.3/a):1;cam.position.set(t[0]+(p[0]-t[0])*m,t[1]+(p[1]-t[1])*m,t[2]+(p[2]-t[2])*m);ctl.target.set(...t);ctl.update();document.querySelectorAll('.tb [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kk));render()}
+ function bg(){sc.background=new TH.Color(getComputedStyle(host.parentElement).backgroundColor||'#efefeb')}
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render()}
+ ctl.addEventListener('change',render);
+ const ro=new ResizeObserver(size);ro.observe(host);
+ document.querySelectorAll('.tb [data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+ $('#bRoof').addEventListener('click',e=>{st.roof=!st.roof;e.currentTarget.setAttribute('aria-pressed',!st.roof);e.currentTarget.textContent=st.roof?'Lift roof to see inside':'Put roof back';st.tops.forEach(m=>m.visible=st.roof);if(!st.roof){cam.position.set(30,44,40);ctl.target.set(19,2,8);ctl.update();document.querySelectorAll('.tb [data-v]').forEach(b=>b.setAttribute('aria-pressed','false'))}render()});
+ $('#bLab').addEventListener('click',e=>{st.lab=!st.lab;e.currentTarget.setAttribute('aria-pressed',!!st.lab);render()});
+ const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',()=>{bg();render()});
+ new MutationObserver(()=>{bg();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ bg();size();go('aerial');
+ G3={build,render};build()}
+
+/* ---------- wiring ---------- */
+let raf=0;
+function update(){
+ PR=PRIMS();
+ $('#site').innerHTML=siteSVG();$('#planU').innerHTML=planSVG('U');$('#planL').innerHTML=planSVG('L');
+ for(const k of ['S','W','N','E'])$('#el'+k).innerHTML=elevSVG(VW[k]);
+ $('#secA').innerHTML=secA();$('#secB').innerHTML=secB();stats();
+ if(G3)G3.build()}
+const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)};
+$('#pitch').addEventListener('input',e=>{P.pitch=+e.target.value;sched()});
+const setExt=v=>{P.ext=v;$('#eOn').setAttribute('aria-pressed',v);$('#eOff').setAttribute('aria-pressed',!v);sched()};
+$('#eOn').addEventListener('click',()=>setExt(true));$('#eOff').addEventListener('click',()=>setExt(false));
+update();
+try{init3D()}catch(err){console.error(err);$('#m3').classList.add('nolib')}
+}
+</script>
+</body>
+</html>
